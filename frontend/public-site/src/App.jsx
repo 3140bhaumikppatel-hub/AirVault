@@ -66,7 +66,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-100">
-      <Header links={links} phoneLabel="02 0000 0000" phoneHref="tel:+61200000000" />
+      <Header links={links} phoneLabel="Call Advanced Air Parts" phoneHref="tel:+61200000000" stickyCallLabel="Call us" />
 
       <main>
         <section className="hero-section relative overflow-hidden bg-slate-950 px-4 py-24 text-white sm:px-6 sm:py-32 lg:px-8">
@@ -171,7 +171,7 @@ export default function App() {
         </section>
       </main>
 
-      <Footer links={links} phoneLabel="Call 02 0000 0000" phoneHref="tel:+61200000000" />
+      <Footer links={links} phoneLabel="Call Advanced Air Parts" phoneHref="tel:+61200000000" />
 
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={mode === "register" ? "Create AirVault account" : "Login to AirVault"}>
         <form onSubmit={submit} className="space-y-4">
