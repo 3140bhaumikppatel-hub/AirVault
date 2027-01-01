@@ -1,0 +1,21 @@
+{
+  "name": "airvault-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "frontend/*",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n public,user,admin,api -c cyan,green,yellow,magenta \"npm run dev -w @airvault/public-site\" \"npm run dev -w @airvault/user-panel\" \"npm run dev -w @airvault/web-admin\" \"npm run dev -w @airvault/backend\"",
+    "build": "npm run build -w @airvault/shared-ui && npm run build -w @airvault/public-site && npm run build -w @airvault/user-panel && npm run build -w @airvault/web-admin",
+    "dev:public": "npm run dev -w @airvault/public-site",
+    "dev:user": "npm run dev -w @airvault/user-panel",
+    "dev:admin": "npm run dev -w @airvault/web-admin",
+    "dev:api": "npm run dev -w @airvault/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

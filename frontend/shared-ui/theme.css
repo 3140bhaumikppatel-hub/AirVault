@@ -1,0 +1,119 @@
+@keyframes av-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes av-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -18px, 0) rotate(3deg); }
+}
+@keyframes av-pulse-soft {
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50% { opacity: .85; transform: scale(1.08); }
+}
+@keyframes av-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes av-slide-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes av-modal-in {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.av-fade-up { animation: av-fade-up .7s cubic-bezier(.22,1,.36,1) both; }
+.av-fade-up-delay-1 { animation: av-fade-up .7s .12s cubic-bezier(.22,1,.36,1) both; }
+.av-fade-up-delay-2 { animation: av-fade-up .7s .24s cubic-bezier(.22,1,.36,1) both; }
+.av-float { animation: av-float 7s ease-in-out infinite; }
+.av-pulse-soft { animation: av-pulse-soft 4s ease-in-out infinite; }
+.av-slide-in { animation: av-slide-in .45s cubic-bezier(.22,1,.36,1) both; }
+.av-modal-in { animation: av-modal-in .28s cubic-bezier(.22,1,.36,1) both; }
+.av-shimmer {
+  background-image: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  background-size: 200% 100%;
+  animation: av-shimmer 2.8s linear infinite;
+}
+.av-card {
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease;
+}
+.av-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 55px -28px rgba(15, 118, 110, .45);
+}
+.av-glass {
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.av-gradient-text {
+  background: linear-gradient(110deg,#14b8a6,#67e8f9,#c4b5fd);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: av-shimmer 5s linear infinite;
+}
+.av-grid {
+  background-image:
+    linear-gradient(rgba(20,184,166,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,184,166,.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+}
+
+.dark body { background: #020617 !important; color: #e2e8f0 !important; }
+.dark .bg-white { background: #0f172a !important; }
+.dark .bg-slate-50,
+.dark .bg-slate-100 { background: #020617 !important; }
+.dark .bg-white\/85,
+.dark .bg-white\/90,
+.dark .bg-white\/95 { background: rgba(15,23,42,.88) !important; }
+.dark .bg-teal-50 { background: #134e4a !important; }
+.dark .text-slate-900,
+.dark .text-slate-800 { color: #f8fafc !important; }
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500 { color: #cbd5e1 !important; }
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-teal-100 { border-color: #334155 !important; }
+.dark input { color: #e2e8f0 !important; background: #0f172a !important; }
+.dark input::placeholder { color: #64748b !important; }
+.dark .av-glass {
+  background: rgba(2, 6, 23, .92) !important;
+  border-color: rgba(51, 65, 85, .85) !important;
+}
+.dark header .text-teal-900,
+.dark header .text-slate-700,
+.dark header .text-slate-200,
+.dark header nav a {
+  color: #e2e8f0 !important;
+}
+.dark header .text-teal-600 { color: #2dd4bf !important; }
+.dark header .av-glass { background: rgba(2,6,23,.94) !important; }
+.dark .av-modal-in { background: #0f172a !important; color: #e2e8f0 !important; }
+.dark .av-modal-in h2,
+.dark .av-modal-in label,
+.dark .av-modal-in .text-slate-900 { color: #f8fafc !important; }
+.dark .av-modal-in .text-slate-600,
+.dark .av-modal-in .text-slate-500 { color: #cbd5e1 !important; }
+.dark .av-modal-in .border-slate-200 { border-color: #334155 !important; }
+.dark .hero-section { color: #ffffff !important; }
+.dark .hero-title { color: #ffffff !important; }
+.dark .hero-description { color: #d5f4f2 !important; }
+.dark .hero-eyebrow { color: #5eead4 !important; }
+.dark .av-gradient-text {
+  background-image: linear-gradient(110deg,#2dd4bf,#67e8f9,#c4b5fd) !important;
+}

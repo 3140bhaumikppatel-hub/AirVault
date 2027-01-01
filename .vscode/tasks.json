@@ -1,0 +1,660 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Check GitHub CLI authentication",
+			"type": "shell",
+			"command": "gh",
+			"args": [
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Install GitHub CLI",
+			"type": "shell",
+			"command": "winget",
+			"args": [
+				"install",
+				"--id",
+				"GitHub.cli",
+				"-e",
+				"--accept-package-agreements",
+				"--accept-source-agreements"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check GitHub CLI authentication full path",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Login to GitHub CLI",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"login",
+				"--web",
+				"--git-protocol",
+				"https"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify GitHub CLI login",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify GitHub CLI login after completion",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "GitHub browser login for AirVault",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"login",
+				"--web",
+				"--git-protocol",
+				"https",
+				"--hostname",
+				"github.com"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify GitHub login before push",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Install AirVault workspace dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build AirVault frontend workspace",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Rebuild AirVault workspace after auth panels",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start complete AirVault project",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify AirVault public site",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"http://localhost:5173"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify AirVault user panel",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"http://localhost:5174"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify AirVault web admin",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"http://localhost:5175"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify AirVault API health",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"http://localhost:5000/api/health"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check GitHub authentication now",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check GitHub repositories",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"repo",
+				"list",
+				"--limit",
+				"20"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check AirVault Git metadata",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Install Git for AirVault push",
+			"type": "shell",
+			"command": "winget",
+			"args": [
+				"install",
+				"--id",
+				"Git.Git",
+				"-e",
+				"--accept-package-agreements",
+				"--accept-source-agreements"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify Git installation for push",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\Git\\bin\\git.exe'",
+				"--version"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "GitHub browser login for AirVault push",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"login",
+				"--web",
+				"--git-protocol",
+				"https",
+				"--hostname",
+				"github.com"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify GitHub login for repository push",
+			"type": "shell",
+			"command": "&",
+			"args": [
+				"'C:\\Program Files\\GitHub CLI\\gh.exe'",
+				"auth",
+				"status"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Build premium AirVault theme",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Install updated AirVault dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check AirVault API after auth changes",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"http://localhost:5000/api/health"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Build AirVault after dark auth changes",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify restarted AirVault API",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"http://localhost:5000/api/health"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify public site after dark mode",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"http://localhost:5173"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test shared auth cookie",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-c",
+				"C:\\Company Task\\AirVault\\auth-cookie.txt",
+				"-b",
+				"C:\\Company Task\\AirVault\\auth-cookie.txt",
+				"-X",
+				"POST",
+				"http://localhost:5000/api/auth/register",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"{\"name\":\"Cross Port Test\",\"email\":\"crossporttest@example.com\",\"password\":\"Password123\"}"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test auth me with cookie",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-b",
+				"C:\\Company Task\\AirVault\\auth-cookie.txt",
+				"http://localhost:5000/api/auth/me"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Login seeded admin now",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-X",
+				"POST",
+				"http://localhost:5000/api/auth/login",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"{\"email\":\"admin@airvault.local\",\"password\":\"Admin123!\"}"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Login seeded admin final",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-X",
+				"POST",
+				"http://localhost:5000/api/auth/login",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"'{\"email\":\"admin@airvault.local\",\"password\":\"Admin123!\"}'"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "List AirVault Node processes",
+			"type": "shell",
+			"command": "Get-CimInstance",
+			"args": [
+				"Win32_Process",
+				"-Filter",
+				"Name='node.exe'",
+				"|",
+				"Select-Object",
+				"ProcessId,CommandLine"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check current backend auth endpoint",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-i",
+				"-X",
+				"POST",
+				"http://localhost:5000/api/auth/login",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"'{\"email\":\"admin@airvault.local\",\"password\":\"Admin123!\"}'"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check current backend CORS credentials",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-i",
+				"-X",
+				"OPTIONS",
+				"http://localhost:5000/api/auth/register",
+				"-H",
+				"Origin: http://localhost:5173",
+				"-H",
+				"Access-Control-Request-Method: POST"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test admin login with JSON file",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-i",
+				"-X",
+				"POST",
+				"http://localhost:5000/api/auth/login",
+				"-H",
+				"Content-Type: application/json",
+				"--data-binary",
+				"@C:\\Company Task\\AirVault\\test-admin.json"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test registration with JSON file",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-i",
+				"-X",
+				"POST",
+				"http://localhost:5000/api/auth/register",
+				"-H",
+				"Content-Type: application/json",
+				"--data-binary",
+				"@C:\\Company Task\\AirVault\\test-register.json"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Build cursor and dark mode fixes",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start complete AirVault after theme fixes",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build AirVault dark contrast fixes",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify API health after restart",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"http://localhost:5000/api/health"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify public site after theme fixes",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"http://localhost:5173"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Find process on API port 5000",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-NetTCPConnection -LocalPort 5000 -State Listen | Select-Object -ExpandProperty OwningProcess"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check API health current process",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-i",
+				"http://localhost:5000/api/health"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check current API login CORS",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-i",
+				"-X",
+				"OPTIONS",
+				"http://localhost:5000/api/auth/login",
+				"-H",
+				"Origin: http://localhost:5173",
+				"-H",
+				"Access-Control-Request-Method: POST",
+				"-H",
+				"Access-Control-Request-Headers: content-type"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test current API admin login",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-i",
+				"-X",
+				"POST",
+				"http://localhost:5000/api/auth/login",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"'{\"email\":\"admin@airvault.local\",\"password\":\"Admin123!\"}'"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}
