@@ -6,8 +6,17 @@ import authRoutes from "./routes/auth.js";
 
 const app = express();
 const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5173").split(",").map((origin) => origin.trim());
+const isDevelopmentLocalhost = (origin) => process.env.NODE_ENV !== "production" && /^http:\/\/localhost:\d+$/.test(origin);
 
-app.use(cors({ origin: (origin, callback) => !origin || allowedOrigins.includes(origin) ? callback(null, true) : callback(new Error("Origin not allowed by CORS")), credentials: true }));
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin) || isDevelopmentLocalhost(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error("Origin not allowed by CORS"));
+  },
+  credentials: true,
+}));
 app.use(cookieParser());
 app.use(express.json({ limit: "10kb" }));
 app.use(rateLimit({

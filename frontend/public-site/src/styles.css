@@ -2,3 +2,5 @@
 @tailwind components;
 @tailwind utilities;
 body { @apply m-0 bg-slate-50 text-slate-900 antialiased; }
+html { scroll-behavior: smooth; }
+::selection { background: #14b8a6; color: #ffffff; }

@@ -117,3 +117,6 @@
 .dark .av-gradient-text {
   background-image: linear-gradient(110deg,#2dd4bf,#67e8f9,#c4b5fd) !important;
 }
+.dark .bg-slate-50 { background: #020617 !important; }
+.dark .text-slate-950 { color: #f8fafc !important; }
+.dark .bg-white\/\[\.055\] { background: rgba(255,255,255,.055) !important; }
